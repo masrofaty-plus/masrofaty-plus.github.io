@@ -1,0 +1,17 @@
+{
+  "name": "مصروفاتي بلس — Masrofaty Plus",
+  "short_name": "مصروفاتي بلس",
+  "description": "Track income, spending, bank deposits and gold. Saved on your phone.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#06080f",
+  "theme_color": "#0c1224",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
