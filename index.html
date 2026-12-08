@@ -114,7 +114,12 @@ h1.pt{font-size:clamp(28px,6.5vw,38px);font-weight:200;line-height:1.1;margin:2p
 .f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--fld);font-size:16px;min-height:46px;font-weight:400;transition:border-color .15s,box-shadow .15s}
 .f textarea{min-height:60px;resize:vertical}
 .f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--acc2)}
-body.hide input[type=number]:not(:focus){filter:blur(6px)}
+body.hide input.nf:not(:focus){filter:blur(6px)}
+.f input[type=date],.f input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:start;line-height:1.3}
+.f input::-webkit-date-and-time-value{text-align:start;margin:0}
+.f input.nf{direction:ltr;text-align:start}[dir=rtl] .f input.nf{text-align:right}
+.f select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23c79e43' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-position:right 14px center;background-size:12px 8px;background-repeat:no-repeat;padding-right:34px}
+[dir=rtl] .f select{background-position:left 14px center;padding-right:12px;padding-left:34px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--acc);padding-top:12px;margin-top:14px;gap:10px}
 .tot span{color:var(--mut)}.tot b{font-size:24px;font-weight:300}
 .row{display:flex;width:100%;align-items:center;gap:10px;border-top:1px solid var(--line);padding:11px 0;min-height:50px}
@@ -195,6 +200,7 @@ const days=(a,b)=>{const x=P(a),y=P(b);return Math.round((new Date(y.y,y.m-1,y.d
 const ymOf=s=>String(s||'').slice(0,7),mmOf=ym=>ym.slice(5,7),yyOf=ym=>ym.slice(0,4);
 const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const n=v=>+v||0;
+const toNum=v=>{v=String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٬,\s]/g,'').replace(/٫/g,'.').replace(/[^0-9.\-]/g,'');return v===''||v==='.'||v==='-'?'':(isFinite(+v)?+v:'')};
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem('masrofaty-plus-'+k);localStorage.setItem('masrofaty-plus-'+k,v)}catch(e){return null}};
 
 /* ---------- words ---------- */
@@ -228,7 +234,9 @@ currency:['العملة','Currency'],budgetM:['الميزانية الشهرية
 bkHint:['انسخي النص ده واحفظيه، أو الصقي نسخة قديمة واضغطي استرجاع.','Copy this text to keep it, or paste an old copy and tap Restore.'],copy:['انسخ البيانات','Copy data'],restore:['استرجاع','Restore'],
 copied:['اتنسخت ✓','Copied ✓'],copyMan:['النص جاهز في الخانة، انسخيه يدوي','Text is in the box; copy it manually'],badBk:['النص ده مش نسخة صحيحة','That is not a valid backup'],restored:['اترجعت ✓','Restored ✓'],
 sure:['متأكدة؟','Sure?'],del:['حذف','Delete'],prevY:['السنة اللي فاتت','Previous year'],nextY:['السنة الجاية','Next year'],hide:['إخفاء الأرقام','Hide amounts'],show:['إظهار الأرقام','Show amounts'],fold:['إخفاء / إظهار','Hide / show'],
-tSpend:['المصاريف','Spending'],data:['البيانات','Your data'],dataHint:['صدّري نسخة من كل بياناتك عشان تحتفظي بيها، أو ملف Excel تفتحيه وتراجعيه. وتقدري تستوردي نسخة قديمة في أي وقت.','Export a backup of everything, or an Excel file to review. You can import a backup at any time.'],
+tSpend:['المصاريف','Spending'],buy:['عملية شرا','Purchase'],newBuy:['+ عملية شرا جديدة','+ New purchase'],addLine:['+ صنف تاني في نفس العملية','+ Another item in this purchase'],
+qty:['العدد','Qty'],wEach:['وزن القطعة (جم)','Weight each (g)'],lineP:['السعر الإجمالي للصنف','Total price for item'],pieces:['قطعة','pcs'],items:['صنف','items'],
+gSummary:['ملخص الدهب','Gold summary'],grams:['جرامات','Grams'],perG:['سعر الجرام','per gram'],buys:['عمليات الشرا','Purchases'],delBuy:['حذف العملية','Delete purchase'],gHint2:['كل عملية شرا ليها تاريخ، وتقدري تضيفي فيها كذا صنف بعيارات وكميات مختلفة. الجنيهات وزنها بيتكتب لوحده.','Each purchase has a date and can hold several items of different karats and quantities. Coin weights fill in automatically.'],data:['البيانات','Your data'],dataHint:['صدّري نسخة من كل بياناتك عشان تحتفظي بيها، أو ملف Excel تفتحيه وتراجعيه. وتقدري تستوردي نسخة قديمة في أي وقت.','Export a backup of everything, or an Excel file to review. You can import a backup at any time.'],
 expJson:['تصدير نسخة احتياطية','Export backup'],expXlsx:['تصدير Excel','Export to Excel'],imp:['استيراد ملف','Import file'],saved:['اتحفظ ✓','Saved ✓'],declined:['اتلغى الحفظ','Save cancelled'],
 dlNA:['الحفظ مش متاح هنا — استخدمي النسخ تحت','Saving is not available here — use copy below'],xlLoad:['بيجهز الملف…','Preparing file…'],xlFail:['معرفتش أجهز ملف Excel، جربي تاني','Could not prepare the Excel file, try again'],
 impAsk:['الملف ده فيه','This file has'],impRepl:['هيستبدل كل البيانات الحالية. أكمل؟','It will replace all current data. Continue?'],impYes:['أيوه، استبدلي','Yes, replace'],impNo:['لأ','No'],
@@ -254,7 +262,7 @@ const fq=k=>{const f=FREQ.find(x=>x[0]===k)||FREQ[0];return L==='en'?f[3]:f[2]};
 const per=k=>(FREQ.find(x=>x[0]===k)||FREQ[0])[1];
 
 /* ---------- state: C = lists & settings, Y[year] = month entries ---------- */
-const defCore=()=>({ts:0,name:'',currency:'EGP',budget:'',oneTime:[],fuel:[],groups:GR.map(g=>({id:rid(),def:g[0],name:'',items:[]})),subs:[],deposits:[],gold:[],gp:{}});
+const defCore=()=>({ts:0,name:'',currency:'EGP',budget:'',oneTime:[],fuel:[],groups:GR.map(g=>({id:rid(),def:g[0],name:'',items:[]})),subs:[],deposits:[],gold:[],goldBuys:[],gp:{}});
 let C=null,Y={};
 try{const r=JSON.parse(ls('v2')||'null');if(r&&r.C){C=r.C;Y=r.Y||{}}}catch(e){}
 if(!C){C=defCore();try{const old=JSON.parse(ls('v1')||'[]')||[];old.forEach(o=>{
@@ -262,6 +270,8 @@ if(!C){C=defCore();try{const old=JSON.parse(ls('v1')||'[]')||[];old.forEach(o=>{
  if(o.kind==='gold')C.gold.push({id:o.id,type:o.type,karat:o.karat,weight:o.weight,price:o.price,date:o.date,note:o.note||''});
  if(o.id==='goldprice')C.gp={p18:o.p18||'',p21:o.p21||'',p24:o.p24||''};
  if(o.id==='profile'&&o.name)C.name=o.name});if(old.length)C.ts=1}catch(e){}}
+function migrate(c){if(!Array.isArray(c.goldBuys)){c.goldBuys=(c.gold||[]).map(g=>({id:g.id||rid(),date:g.date||'',note:g.note||'',lines:[{id:rid(),type:g.type||'bar',karat:String(g.karat||'24'),qty:1,w:g.weight||'',price:g.price||''}]}))}c.gold=[];['oneTime','fuel','groups','subs','deposits'].forEach(k=>{if(!Array.isArray(c[k]))c[k]=[]});if(!c.gp)c.gp={};return c}
+migrate(C);
 const saveLocal=()=>ls('v2',JSON.stringify({C,Y}));
 const yd=y=>Y[y]||{ts:0,m:{}};
 const md=ym=>{const y=Y[yyOf(ym)];return(y&&y.m&&y.m[mmOf(ym)])||{}};
@@ -273,7 +283,7 @@ function touch(k){if(k==='C')C.ts=Date.now();else{Y[k]=Y[k]||{ts:0,m:{}};Y[k].ts
 function push(){if(!col)return;for(const k of dirty){const data=k==='C'?C:Y[k];if(!data)continue;try{Promise.resolve(col.doc(docId(k)).set(JSON.parse(JSON.stringify(data)))).catch(e=>console.warn(e))}catch(e){console.warn(e)}}dirty.clear()}
 function adopt(k,snap){const ex=snap&&(typeof snap.exists==='function'?snap.exists():snap.exists);const data=ex?JSON.parse(JSON.stringify(snap.data())):null;
  const local=k==='C'?C:Y[k],lts=local?n(local.ts):0,rts=data?n(data.ts):0;
- if(data&&rts>lts){if(k==='C')C={...defCore(),...data};else Y[k]=data;saveLocal();const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))pendingRender=true;else render()}
+ if(data&&rts>lts){if(k==='C')C=migrate({...defCore(),...data});else Y[k]=data;saveLocal();const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))pendingRender=true;else render()}
  else if(lts>rts){dirty.add(k);clearTimeout(pushT);pushT=setTimeout(push,300)}}
 function sub(k){if(!col||subd.has(k))return;subd.add(k);try{const r=col.doc(docId(k));if(r.onSnapshot)r.onSnapshot(s=>adopt(k,s),e=>console.warn(e));else Promise.resolve(r.get()).then(s=>adopt(k,s))}catch(e){console.warn(e)}}
 
@@ -284,7 +294,7 @@ function walk(path,create){const tk=path.split('|');let o,rest;
  return o?{o,k:rest[rest.length-1],doc:tk[0]==='C'?'C':tk[1]}:null}
 const getB=p=>{const w=walk(p,false);return w&&w.o[w.k]!=null?w.o[w.k]:''};
 function setB(p,v){const w=walk(p,true);if(!w)return;w.o[w.k]=v;touch(w.doc)}
-const nf=(p,l,o={})=>`<label class="f${o.w?' w':''}"><span>${l}</span><input data-b="${p}" type=number inputmode=decimal step=any placeholder="0" value="${esc(getB(p))}"></label>`;
+const nf=(p,l,o={})=>`<label class="f${o.w?' w':''}"><span>${l}</span><input class=nf data-b="${p}" type=text inputmode=decimal autocomplete=off placeholder="0" value="${esc(getB(p))}"></label>`;
 const tf=(p,l,o={})=>`<label class="f${o.w?' w':''}"><span>${l}</span><input data-b="${p}" type="${o.type||'text'}"${o.list?` list="${o.list}"`:''}${o.ph?` placeholder="${esc(o.ph)}"`:''} value="${esc(getB(p))}"></label>`;
 const sf=(p,l,opts,o={})=>{const v=String(getB(p));return `<label class="f${o.w?' w':''}"><span>${l}</span><select data-b="${p}">${opts.map(([a,b])=>`<option value="${esc(a)}"${v===String(a)?' selected':''}>${esc(b)}</option>`).join('')}</select></label>`};
 const xb=(list,id)=>`<button class=x data-del="${list}|${id}" aria-label="${t('del')}">×</button>`;
@@ -323,6 +333,9 @@ function incParts(yms){const o={};const add=(k,v)=>{if(v)o[k]=(o[k]||0)+v};
 const partLabel=k=>{const[a,b]=[k.slice(0,k.indexOf(':')),k.slice(k.indexOf(':')+1)];
  if(k==='util')return t('utilities');if(k==='fuel')return t('fuel');if(k==='car')return t('car');if(k==='inst')return t('installments');if(k==='subs')return t('subs');
  if(a==='w')return lab(WK,b);if(a==='i')return lab(INC,b);if(a==='b')return b+' · '+t('ret');return b};
+const gLines=()=>C.goldBuys.flatMap(b=>(b.lines||[]).map(l=>({...l,date:b.date,bid:b.id})));
+const lineG=l=>n(l.qty===''||l.qty==null?1:l.qty)*n(l.w);
+const goldVal=()=>gLines().reduce((s,l)=>s+lineG(l)*n(C.gp['p'+l.karat]),0);
 const remainInst=(it,ym)=>{if(!it.end||!it.start)return 0;const from=it.start>ym?it.start:ym;if(from>it.end)return 0;const a=P(from+'-01'),b=P(it.end+'-01');return((b.y-a.y)*12+b.m-a.m+1)*n(it.amount)};
 
 /* ---------- view state ---------- */
@@ -374,15 +387,19 @@ const CALC={
  depHero(){const td=today(),a=C.deposits.filter(d=>d.end&&d.end>=td),mo=a.reduce((s,d)=>s+n(d.amount)*n(d.rate)/100/12,0);return `<div class=lbl>${t('depTot')}</div><div class=big>${money(a.reduce((s,d)=>s+n(d.amount),0))}</div><div class=kpis><div style="border-top-color:#4fd1a1"><small>${t('avgRet')}</small><b>${money(mo)}</b></div><div style="border-top-color:#f0849b"><small>${t('cnt')}</small><b class=num>${a.length}</b></div><div style="border-top-color:#d8b25a"><small>${t('depRet')} ${mName(cur)}</small><b>${money(depOf(cur).tot)}</b></div></div>`},
  depSum(a){const d=C.deposits.find(x=>x.id===a);if(!d)return'';const td=today(),ps=payouts(d),nx=ps.find(p=>p.date>=td),done=d.end&&d.end<td,dl=d.end?days(td,d.end):null,pr=d.start&&d.end?Math.max(0,Math.min(1,days(d.start,td)/Math.max(1,days(d.start,d.end)))):0;
   return `<span class=r-main><b>${esc(d.bank||t('newDep'))}${d.no?` <span class="no num">#${esc(d.no)}</span>`:''} ${done?`<span class=tag>${t('ended')}</span>`:dl!==null&&dl<=30?`<span class=tag>${t('endsIn')} ${dl} ${t('days')}</span>`:''}</b><small>${money(d.amount)} · <span class=num>${esc(d.rate||0)}%</span> · ${t('ret')} ${fq(d.freq)} ${money(ps[0]?ps[0].amt:0)}${nx?' · '+t('nextPay')+' '+dLabel(nx.date):''}${d.end?' · '+t('endsOn')+' '+dLabel(d.end):''}</small><span class=bar><i style="width:${pr*100}%"></i></span></span>`},
- goldHero(){const g=C.gold,val=g.reduce((s,x)=>s+n(x.weight)*n(C.gp['p'+x.karat]),0),has=['18','21','24'].some(k=>n(C.gp['p'+k]));
-  return `<div class=lbl>${t('valNow')}</div><div class=big>${has?money(val):'—'}</div><div class=kpis>${['24','21','18'].map(k=>`<div style="border-top-color:#d8b25a"><small>${t('karat')} ${k}</small><b><span class=num>${+g.filter(x=>x.karat===k).reduce((s,x)=>s+n(x.weight),0).toFixed(2)}</span> ${t('g')}</b></div>`).join('')}<div style="border-top-color:#f0849b"><small>${t('paidT')}</small><b>${money(g.reduce((s,x)=>s+n(x.price),0))}</b></div></div>`},
- goldSum(a){const x=C.gold.find(g=>g.id===a);if(!x)return'';return `<span class=r-main><b>${esc(lab(GT,x.type))} · ${t('karat')} ${esc(x.karat)}</b><small><span class=num>${esc(x.weight||0)}</span> ${t('g')}${x.date?' · '+dLabel(x.date):''}${x.note?' · '+esc(x.note):''}</small></span><span class=r-amt>${x.price?money(x.price):''}</span>`},
+ goldHero(){const L_=gLines(),val=goldVal(),has=['18','21','24'].some(k=>n(C.gp['p'+k]));
+  return `<div class=lbl>${t('valNow')}</div><div class=big>${has?money(val):'—'}</div><div class=kpis>${['24','21','18'].map(k=>`<div style="border-top-color:#d8b25a"><small>${t('karat')} ${k}</small><b><span class=num>${+L_.filter(x=>String(x.karat)===k).reduce((s,x)=>s+lineG(x),0).toFixed(2)}</span> ${t('g')}</b></div>`).join('')}<div style="border-top-color:#f0849b"><small>${t('paidT')}</small><b>${money(L_.reduce((s,x)=>s+n(x.price),0))}</b></div></div>`},
+ goldSum(a){const b=C.goldBuys.find(g=>g.id===a);if(!b)return'';const ls=b.lines||[],pcs=ls.reduce((s,l)=>s+n(l.qty===''?1:l.qty),0),gr=ls.reduce((s,l)=>s+lineG(l),0),kinds=[...new Set(ls.map(l=>lab(GT,l.type)))].join('، ');
+  return `<span class=r-main><b>${b.date?dLabel(b.date):t('buy')}</b><small>${esc(kinds)} · <span class=num>${pcs}</span> ${t('pieces')} · <span class=num>${+gr.toFixed(2)}</span> ${t('g')}${b.note?' · '+esc(b.note):''}</small></span><span class=r-amt>${money(ls.reduce((s,l)=>s+n(l.price),0))}</span>`},
+ gLine(a){const[bi,li]=a.split('|'),b=C.goldBuys.find(g=>g.id===bi),l=b&&b.lines.find(x=>x.id===li);if(!l)return'';const g=lineG(l);return `${t('total')}: <b class=num>${+g.toFixed(3)}</b> ${t('g')}${g&&n(l.price)?` · ${t('perG')} ${money(n(l.price)/g)}`:''}`},
+ gTable(){const m={};gLines().forEach(l=>{const k=l.type+'|'+l.karat;m[k]=m[k]||{type:l.type,karat:l.karat,q:0,g:0,p:0};m[k].q+=n(l.qty===''?1:l.qty);m[k].g+=lineG(l);m[k].p+=n(l.price)});const r=Object.values(m);if(!r.length)return `<p class=empty>${t('noGold')}</p>`;
+  return `<div class=scroll><table><thead><tr><th>${t('gType')}</th><th>${t('karat')}</th><th>${t('qty')}</th><th>${t('grams')}</th><th>${t('paidT')}</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(lab(GT,x.type))}</td><td class=num>${esc(x.karat)}</td><td class=num>${x.q}</td><td class=num>${+x.g.toFixed(2)}</td><td class=num>${hideAmt?'•':Math.round(x.p).toLocaleString('en-US')}</td></tr>`).join('')}</tbody><tfoot><tr><td>${t('total')}</td><td></td><td class=num>${r.reduce((s,x)=>s+x.q,0)}</td><td class=num>${+r.reduce((s,x)=>s+x.g,0).toFixed(2)}</td><td class=num>${money(r.reduce((s,x)=>s+x.p,0))}</td></tr></tfoot></table></div>`},
  yHero(){const ms=monthsOf(yyOf(cur)),ti=ms.reduce((s,m)=>s+income(m),0),ts=ms.reduce((s,m)=>s+spentOf(m),0),r=ti>0?(ti-ts)/ti:0;
   return `<div class=hg><div><div class=lbl>${yyOf(cur)} — ${t('remaining')}</div><div class=big>${money(ti-ts)}</div><div class=trend>${t('depRet')}: <b>${money(ms.reduce((s,m)=>s+depOf(m).tot,0))}</b></div></div><div class=ring>${ring(r,'#4fd1a1')}<div class=rc><div><b class=num>${Math.round(r*100)}%</b><small>${t('saveRate')}</small></div></div></div></div>
   <div class=kpis><div style="border-top-color:#4fd1a1"><small>${t('totInc')}</small><b>${money(ti)}</b></div><div style="border-top-color:#f0849b"><small>${t('totSpent')}</small><b>${money(ts)}</b></div></div>`},
  yTiles(){const y=yyOf(cur),ms=monthsOf(y),sp=spendParts(ms),big=Object.entries(sp).sort((a,b)=>b[1]-a[1])[0],fm=ms.filter(m=>fuel(m)>0),td=today();
   const fin=C.groups.reduce((s,g)=>s+g.items.filter(i=>i.end&&i.end.slice(0,4)===y&&i.end<=ymOf(td)).length,0),cc=C.subs.filter(s=>s.keep==='cancel').length;
-  const gv=C.gold.reduce((s,x)=>s+n(x.weight)*n(C.gp['p'+x.karat]),0);
+  const gv=goldVal();
   return `<div class=tiles><div class=tile><small>${t('bigCat')}</small><b>${big?esc(partLabel(big[0])):'—'}</b></div><div class=tile><small>${t('fuelAvg')}</small><b>${money(fm.length?fm.reduce((s,m)=>s+fuel(m),0)/fm.length:0)}</b></div><div class=tile><small>${t('carMaint')}</small><b>${money(ms.reduce((s,m)=>s+car(m),0))}</b></div><div class=tile><small>${t('instDone')}</small><b class=num>${fin}</b></div><div class=tile><small>${t('subsCancel')}</small><b class=num>${cc}</b></div><div class=tile><small>${t('depTot')}</small><b>${money(C.deposits.filter(d=>d.end&&d.end>=td).reduce((s,d)=>s+n(d.amount),0))}</b></div><div class=tile><small>${t('valNow')}</small><b>${gv?money(gv):'—'}</b></div></div>`},
  yChart(){const ms=monthsOf(yyOf(cur)),rows=ms.map(ym=>({ym,i:income(ym),o:spentOf(ym)})),mx=Math.max(1,...rows.map(r=>Math.max(r.i,r.o))),s=ySel!==null&&rows[ySel];
   return `<div class=key><span><i style="background:var(--ok)"></i>${t('income')}</span><span><i style="background:var(--neg)"></i>${t('spent')}</span></div><div class=ych>${rows.map((r,i)=>`<button class="yc${ySel===i?' on':''}" data-yi="${i}" aria-label="${mLabel(r.ym)}"><span class=yb><i class=a style="height:${r.i/mx*100}%"></i><i class=b style="height:${r.o/mx*100}%"></i></span><small class=num>${L==='en'?MS.en[i]:i+1}</small></button>`).join('')}</div>
@@ -403,7 +420,7 @@ let pendingImp=null;
 const backupCard=()=>card('bk',t('data'),`<p class=hint>${t('dataHint')}</p><div class=acts><button class=btn id=expJson>${svg(IO.dl)}${t('expJson')}</button><button class=btn id=expXlsx>${svg(IO.xl)}${t('expXlsx')}</button><label class="btn alt" style="flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer">${svg(IO.up)}${t('imp')}<input type=file id=impFile accept=".json,application/json" hidden></label></div>
 <div id=impBox>${pendingImp?impConfirm():''}</div><p class=msg id=bkmsg></p>
 <details class=more><summary>${t('orPaste')}</summary><textarea class=bk id=bk aria-label="${t('backup')}"></textarea><div class=acts><button class="btn alt" id=bkcopy>${t('copy')}</button><button class="btn alt" id=bkload>${t('restore')}</button></div></details>`);
-const impConfirm=()=>{const r=pendingImp,ny=Object.keys(r.Y||{}).length;return `<div class=confirm><b>${t('impAsk')}</b>: ${esc(r.C.name||'')} · ${ny} ${t('years')} · ${(r.C.deposits||[]).length} ${t('dep')} · ${(r.C.gold||[]).length} ${t('gold')}<br>${t('impRepl')}<div class=acts><button class=btn id=impYes>${t('impYes')}</button><button class="btn alt" id=impNo>${t('impNo')}</button></div></div>`};
+const impConfirm=()=>{const r=pendingImp,ny=Object.keys(r.Y||{}).length;return `<div class=confirm><b>${t('impAsk')}</b>: ${esc(r.C.name||'')} · ${ny} ${t('years')} · ${(r.C.deposits||[]).length} ${t('dep')} · ${(r.C.goldBuys||r.C.gold||[]).length} ${t('gold')}<br>${t('impRepl')}<div class=acts><button class=btn id=impYes>${t('impYes')}</button><button class="btn alt" id=impNo>${t('impNo')}</button></div></div>`};
 const bdCard=(id,k)=>card(id,t('breakdown'),seg('bd',bdT,[['spend',t('tSpend')],['inc',t('tInc')]])+C_(k));
 
 function vMonth(){return C_('alerts')+`<h1 class=pt>${mLabel(cur)}</h1><section class=hero>${C_('mHero')}</section>`+bdCard('bdm','bdM')+card('where',t('whereWent'),C_('where'))+card('bank',t('byBank'),C_('banks'))+backupCard()}
@@ -432,8 +449,11 @@ function vDep(){const groups={};C.deposits.forEach(d=>(groups[d.bank||'—']=gro
  return C_('alerts')+`<h1 class=pt>${t('dep')}</h1><section class=hero>${C_('depHero')}</section><button class=addb data-add=dep style="margin:0 0 14px;background:var(--card)">${t('addDep')}</button>`+
  (C.deposits.length?Object.entries(groups).map(([b,a])=>card('db-'+b,esc(b),a.sort((x,y)=>(x.end||'').localeCompare(y.end||'')).map(item).join(''),{cls:'bank'})).join(''):`<section class=card><p class=empty>${t('noDep')}</p></section>`)}
 
-function vGold(){return `<h1 class=pt>${t('gold')}</h1><section class=hero>${C_('goldHero')}</section>`+card('gp',t('gPrice'),`<div class="fg g3">${['24','21','18'].map(k=>nf(`C|gp|p${k}`,t('karat')+' '+k)).join('')}</div>`)+
- card('gl',t('gold'),(C.gold.length?C.gold.map(x=>{const B=`C|gold|#${x.id}`;return `<details class=it${openId===x.id?' open':''}><summary>${C_('goldSum',x.id)}</summary><div class=in><div class=fg>${sf(B+'|type',t('gType'),GT.map(g=>[g[0],lab(GT,g[0])]))}${sf(B+'|karat',t('karat'),[['24','24'],['21','21'],['18','18']])}${nf(B+'|weight',t('weight'))}${nf(B+'|price',t('price'))}${tf(B+'|date',t('buyDate'),{type:'date'})}${tf(B+'|note',t('note'))}</div><div class=acts>${xb('gold',x.id).replace('class=x','class="x" style="width:auto;padding:0 14px"').replace('>×<','>'+t('del')+'<')}</div></div></details>`}).join(''):`<p class=empty>${t('noGold')}</p>`)+`<button class=addb data-add=gold>${t('addGold')}</button>`)}
+function vGold(){const DB=(id,l)=>xb(l,id).replace('class=x','class="x" style="width:auto;padding:0 14px"').replace('>×<','>'+t('delBuy')+'<');
+ const line=(b,l)=>{const B=`C|goldBuys|#${b.id}|lines|#${l.id}`;return `<div class=row style="align-items:end;flex-wrap:wrap"><div class="fg g3" style="flex:1">${sf(B+'|type',t('gType'),GT.map(g=>[g[0],lab(GT,g[0])]))}${sf(B+'|karat',t('karat'),[['24','24'],['21','21'],['18','18']])}${nf(B+'|qty',t('qty'))}${nf(B+'|w',t('wEach'))}${nf(B+'|price',t('lineP'),{w:1})}<p class=hint style="grid-column:1/-1;margin:0">${C_('gLine',b.id+'|'+l.id)}</p></div>${xb('gl:'+b.id,l.id)}</div>`};
+ return `<h1 class=pt>${t('gold')}</h1><section class=hero>${C_('goldHero')}</section>`+card('gp',t('gPrice'),`<div class="fg g3">${['24','21','18'].map(k=>nf(`C|gp|p${k}`,t('karat')+' '+k)).join('')}</div>`)+
+ card('gl',t('buys'),`<p class=hint>${t('gHint2')}</p><button class=addb data-add=gbuy style="margin-top:0">${t('newBuy')}</button>`+C.goldBuys.map(b=>`<details class=it${openId===b.id?' open':''}><summary>${C_('goldSum',b.id)}</summary><div class=in><div class=fg>${tf(`C|goldBuys|#${b.id}|date`,t('buyDate'),{type:'date'})}${tf(`C|goldBuys|#${b.id}|note`,t('note'))}</div>${(b.lines||[]).map(l=>line(b,l)).join('')}<button class=addb data-add="gline:${b.id}">${t('addLine')}</button><div class=acts>${DB(b.id,'goldBuys')}</div></div></details>`).join(''))+
+ card('gs',t('gSummary'),C_('gTable'))}
 
 function vYear(){return C_('alerts')+`<h1 class=pt>${yyOf(cur)} ${t('glance')}</h1><section class=hero>${C_('yHero')}</section>`+card('yt','',C_('yTiles')).replace('<h2></h2>','<h2>'+yyOf(cur)+'</h2>')+card('ych',t('byMonth'),C_('yChart'))+bdCard('bdy','bdY')+card('ytab',t('byMonth'),C_('yTable'))+backupCard()}
 
@@ -460,17 +480,18 @@ function render(anim){pendingRender=false;
  sub('C');sub(y)}
 
 /* ---------- events ---------- */
-function onEdit(el){const p=el.dataset.b;if(!p)return;let v=el.type==='number'?(el.value===''?'':+el.value):el.value;setB(p,v);
+function onEdit(el){const p=el.dataset.b;if(!p)return;let v=el.classList.contains('nf')?toNum(el.value):el.value;if(getB(p)===v&&el.type!=='text')return paint();setB(p,v);
  document.querySelectorAll(`[data-b="${p}"]`).forEach(o=>{if(o!==el)o.value=el.value});
  const m=p.match(/^C\|deposits\|#([^|]+)\|(start|years)$/);
  if(m){const d=C.deposits.find(x=>x.id===m[1]);if(d&&d.start&&n(d.years)>0){d.end=addM(d.start,Math.round(n(d.years)*12));const e=document.querySelector(`[data-b="C|deposits|#${m[1]}|end"]`);if(e)e.value=d.end;touch('C')}}
- const g=p.match(/^C\|gold\|#([^|]+)\|type$/);
- if(g&&GW[v]){const x=C.gold.find(z=>z.id===g[1]);if(x){x.weight=GW[v];x.karat='21';const w=document.querySelector(`[data-b="C|gold|#${g[1]}|weight"]`),k=document.querySelector(`[data-b="C|gold|#${g[1]}|karat"]`);if(w)w.value=GW[v];if(k)k.value='21';touch('C')}}
+ const g=p.match(/^C\|goldBuys\|#([^|]+)\|lines\|#([^|]+)\|type$/);
+ if(g&&GW[v]){const b=C.goldBuys.find(z=>z.id===g[1]),x=b&&b.lines.find(z=>z.id===g[2]);if(x){x.w=GW[v];x.karat='21';const B=`C|goldBuys|#${g[1]}|lines|#${g[2]}`,w=document.querySelector(`[data-b="${B}|w"]`),k=document.querySelector(`[data-b="${B}|karat"]`);if(w)w.value=GW[v];if(k)k.value='21';touch('C')}}
  if(p==='C|currency')return render();
  paint()}
 document.addEventListener('input',e=>{if(e.target.dataset&&e.target.dataset.b)onEdit(e.target)});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.b)onEdit(e.target)});
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(pendingRender){const a=document.activeElement;if(!(a&&a.matches&&a.matches('input,textarea,select')))render()}},50)});
-const lists={fuel:()=>C.fuel,subs:()=>C.subs,oneTime:()=>C.oneTime,deposits:()=>C.deposits,gold:()=>C.gold};
+const lists={fuel:()=>C.fuel,subs:()=>C.subs,oneTime:()=>C.oneTime,deposits:()=>C.deposits,goldBuys:()=>C.goldBuys};
 document.addEventListener('click',e=>{
  const seg=e.target.closest&&e.target.closest('circle.s');if(seg){const i=+seg.dataset.seg;bdSel=bdSel===i?-1:i;paint();return}
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -497,16 +518,17 @@ document.addEventListener('click',e=>{
   else if(a.startsWith('inst:')){const g=C.groups.find(x=>x.id===a.slice(5));if(g){g.items.push({id,name:'',amount:'',start:cur,end:''});focus=`C|groups|#${g.id}|items|#${id}|name`}}
   else if(a==='ot'||a.startsWith('ot:')){C.oneTime.push({id,y:yyOf(cur),def:a.slice(3)||'',name:'',ym:cur,amount:''});focus=`C|oneTime|#${id}|${a==='ot'?'name':'amount'}`}
   else if(a==='dep'){const s=today();C.deposits.unshift({id,bank:'',no:'',amount:'',rate:'',years:1,freq:'m',start:s,end:addM(s,12)});openId=id;focus=`C|deposits|#${id}|bank`}
-  else if(a==='gold'){C.gold.unshift({id,type:'bar',karat:'24',weight:'',price:'',date:today(),note:''});openId=id;focus=`C|gold|#${id}|weight`}
+  else if(a==='gbuy'){const lid=rid();C.goldBuys.unshift({id,date:today(),note:'',lines:[{id:lid,type:'bar',karat:'24',qty:1,w:'',price:''}]});openId=id;focus=`C|goldBuys|#${id}|lines|#${lid}|w`}
+  else if(a.startsWith('gline:')){const b=C.goldBuys.find(x=>x.id===a.slice(6));if(b){b.lines.push({id,type:'pound',karat:'21',qty:1,w:8,price:''});openId=b.id;focus=`C|goldBuys|#${b.id}|lines|#${id}|qty`}}
   touch('C');render();const f=focus&&document.querySelector(`[data-b="${focus}"]`);if(f){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'})}return}
  if(d.del){if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent=t('sure');setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent=b.style.width?t('del'):'×'}},3000);return}
-  const[l,id]=d.del.split('|');if(l.startsWith('inst:')){const g=C.groups.find(x=>x.id===l.slice(5));if(g)g.items=g.items.filter(i=>i.id!==id)}else{const arr=lists[l]();const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)}touch('C');render();return}
+  const[l,id]=d.del.split('|');if(l.startsWith('inst:')){const g=C.groups.find(x=>x.id===l.slice(5));if(g)g.items=g.items.filter(i=>i.id!==id)}else if(l.startsWith('gl:')){const g=C.goldBuys.find(x=>x.id===l.slice(3));if(g){g.lines=g.lines.filter(i=>i.id!==id);openId=g.id}}else{const arr=lists[l]();const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)}touch('C');render();return}
  if(b.id==='expJson'){saveFile(`masrofaty-backup-${today()}.json`,JSON.stringify({app:'masrofaty-plus',version:2,exported:today(),C,Y},null,1));return}
  if(b.id==='expXlsx'){exportXlsx();return}
- if(b.id==='impYes'&&pendingImp){const r=pendingImp;pendingImp=null;C={...defCore(),...r.C};Y=r.Y||{};touch('C');Object.keys(Y).forEach(k=>touch(k));render(true);const m=$('#bkmsg');if(m)m.textContent=t('impDone');return}
+ if(b.id==='impYes'&&pendingImp){const r=pendingImp;pendingImp=null;C=migrate({...defCore(),...r.C});Y=r.Y||{};touch('C');Object.keys(Y).forEach(k=>touch(k));render(true);const m=$('#bkmsg');if(m)m.textContent=t('impDone');return}
  if(b.id==='impNo'){pendingImp=null;$('#impBox').innerHTML='';return}
  if(b.id==='bkcopy'){const ta=$('#bk');ta.value=JSON.stringify({C,Y});ta.select();Promise.resolve(navigator.clipboard&&navigator.clipboard.writeText(ta.value)).then(()=>$('#bkmsg').textContent=t('copied'),()=>$('#bkmsg').textContent=t('copyMan'));return}
- if(b.id==='bkload'){try{const r=JSON.parse($('#bk').value);if(!r||!r.C)throw 0;C={...defCore(),...r.C};Y=r.Y||{};touch('C');Object.keys(Y).forEach(k=>touch(k));render(true);$('#bkmsg').textContent=t('restored')}catch(x){$('#bkmsg').textContent=t('badBk')}return}
+ if(b.id==='bkload'){try{const r=JSON.parse($('#bk').value);if(!r||!r.C)throw 0;C=migrate({...defCore(),...r.C});Y=r.Y||{};touch('C');Object.keys(Y).forEach(k=>touch(k));render(true);$('#bkmsg').textContent=t('restored')}catch(x){$('#bkmsg').textContent=t('badBk')}return}
 });
 document.addEventListener('change',e=>{if(e.target.id!=='impFile')return;const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{const r=JSON.parse(rd.result);if(!r||!r.C||typeof r.C!=='object')throw 0;pendingImp=r;$('#impBox').innerHTML=impConfirm();$('#bkmsg').textContent=''}catch(x){$('#bkmsg').textContent=t('impBad')}e.target.value=''};rd.readAsText(f)});
@@ -526,7 +548,7 @@ async function exportXlsx(){const m=$('#bkmsg');if(m)m.textContent=t('xlLoad');l
  add(t('installments'),[[t('groupName'),t('name'),t('amount'),t('from'),t('to')],...C.groups.flatMap(g=>g.items.map(i=>[g.name||lab(GR,g.def),i.name||'',r0(i.amount),i.start||'',i.end||'']))]);
  add(t('subs'),[[t('name'),t('amount'),t('billing'),t('from'),t('to'),t('renew'),t('keepQ')],...C.subs.map(x=>[x.name||'',r0(x.amount),x.billing==='y'?t('yearly'):t('monthly'),x.start||'',x.end||'',x.renew||'',x.keep==='cancel'?t('cancel'):t('keep')])]);
  add(t('dep'),[[t('bank'),t('depNo'),t('depAmt'),t('rate'),t('yrs'),t('freq'),t('start'),t('end'),t('ret')],...C.deposits.map(d=>{const ps=payouts(d);return[d.bank||'',d.no||'',r0(d.amount),r0(d.rate),r0(d.years),fq(d.freq),d.start||'',d.end||'',r0(ps[0]?ps[0].amt:0)]})]);
- add(t('gold'),[[t('gType'),t('karat'),t('weight'),t('price'),t('buyDate'),t('note')],...C.gold.map(x=>[lab(GT,x.type),x.karat,r0(x.weight),r0(x.price),x.date||'',x.note||''])]);
+ add(t('gold'),[[t('buyDate'),t('gType'),t('karat'),t('qty'),t('wEach'),t('grams'),t('lineP'),t('note')],...C.goldBuys.flatMap(b=>(b.lines||[]).map(l=>[b.date||'',lab(GT,l.type),l.karat,n(l.qty===''?1:l.qty),r0(l.w),r0(lineG(l)),r0(l.price),b.note||'']))]);
  if(L==='ar')wb.Workbook={Views:[{RTL:true}]};
  const out=X.write(wb,{bookType:'xlsx',type:'array'});saveFile(`masrofaty-${y}.xlsx`,new Uint8Array(out))}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('details.it')&&!e.target.open&&openId)openId=null},true);
